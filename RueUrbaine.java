@@ -1,33 +1,23 @@
+//author: Bayou Abderrahime
 
-/**
- * Write a description of class RueUrbaine here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class RueUrbaine
-{
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class RueUrbaine
-     */
-    public RueUrbaine()
-    {
-        // initialise instance variables
-        x = 0;
+public class RueUrbaine extends Route{
+    private boolean fermeePoidsLourds;
+    
+    public RueUrbaine(String code,String nom ,double longeur,double vitesseLimite, Intersection debut,Intersection fin){
+        super(code,nom,longeur,vitesseLimite,debut,fin);
+        this.fermeePoidsLourds =false;
     }
-
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    
+    @Override
+    public boolean estInterdite(Vehicule v){
+        return fermeePoidsLourds && v.estPoidsLourd();
+    }
+    
+    public void fermerAuPoidsLourds(){
+        this.fermeePoidsLourds = true;
+    }
+    
+    public boolean isFermeePoidsLourds(){
+        return fermeePoidsLourds;
     }
 }

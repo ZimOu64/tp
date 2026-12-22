@@ -1,33 +1,17 @@
-
-/**
- * Write a description of class TronconAutoroute here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class TronconAutoroute
-{
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class TronconAutoroute
-     */
-    public TronconAutoroute()
-    {
-        // initialise instance variables
-        x = 0;
+//author Bayou Abderrahime
+public class TronconAutoroute extends Route{
+    private double vitesseMinimale;
+    public TronconAutoroute(String code,String nom ,double longeur,double vitesseLimite,double vitesseMinimale, Intersection debut,Intersection fin){
+        super(code,nom,longeur,vitesseLimite,debut,fin);
+        this.vitesseMinimale= vitesseMinimale;
+        
+    
+    }   
+    @Override
+    public boolean estInterdite(Vehicule v){
+        return v.getVitesseMax() < vitesseMinimale || v.getVitesseLegal(this) < vitesseMinimale;
     }
-
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    public double getVitesseMinimale(){
+        return vitesseMinimale;
     }
 }
