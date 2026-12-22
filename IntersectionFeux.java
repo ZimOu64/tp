@@ -1,33 +1,21 @@
-
-/**
- * Write a description of class IntersectionFeux here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class IntersectionFeux
-{
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class IntersectionFeux
-     */
-    public IntersectionFeux()
-    {
-        // initialise instance variables
-        x = 0;
+//author Bayou Abderrahime
+public class IntersectionFeux extends Intersection{
+    private Feu feu1;
+    private Feu feu2;
+    
+    public IntersectionFeux(String code,String nom){
+    super(code,nom);
+    this.feu1 = new Feu(CouleurFeu.Vert);
+    this.feu2 = new Feu(CouleurFeu.Rouge);
     }
-
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    
+    public void commandRoute(Route r,int numeroFeu){
+        if(numeroFeu ==1){
+            feu1.addRoute(r);
+        }else if(numeroFeu == 2){
+            feu2.addRoute(r);
+        }
     }
+    
+    
 }

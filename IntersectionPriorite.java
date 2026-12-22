@@ -1,33 +1,27 @@
+//author Bayou Abderrahime 
 
-/**
- * Write a description of class IntersectionPriorite here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class IntersectionPriorite
-{
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class IntersectionPriorite
-     */
-    public IntersectionPriorite()
-    {
-        // initialise instance variables
-        x = 0;
+public class IntersectionPriorite extends Intersection{
+    private Route routePrinc;
+    
+    public IntersectionPriorite(String code,String name){
+        super(code,name);
+        this.routePrinc=null;
     }
-
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    
+    public void setRoutePrinc(Route r){
+        this.routePrinc = r;
     }
+    
+    @Override
+    public boolean peutTraverser(Route r){
+        Vehicule tete =r.getTeteFile();
+        if(tete!=null && tete.estUrgence()){
+            return true;
+        }
+        if(r ==routePrinc || routePrinc == null){return true;}
+        
+        return routePrinc.fileVide();//si il y a pas de voiture dans la route principale les voiture sur la route secondaire peut passer
+    }
+    
+    public Route getRoutePrinc(){return routePrinc;}
 }

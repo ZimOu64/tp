@@ -1,33 +1,48 @@
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * Write a description of class Intersection here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class Intersection
-{
-    // instance variables - replace the example below with your own
-    private int x;
+//author Bayou Abderrahime
 
-    /**
-     * Constructor for objects of class Intersection
-     */
-    public Intersection()
-    {
-        // initialise instance variables
-        x = 0;
+public abstract class Intersection {
+    private String code;
+    private String nom;
+    protected List<Route> routes;
+    
+    public Intersection(String code,String nom){
+        this.code=code;
+        this.nom=nom;
+        this.routes= new ArrayList<>();
+    
     }
-
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    
+    public void addRoute(Route r){
+        if(!routes.contains(r)){
+            routes.add(r);
+        }
+    }
+    
+    public abstract boolean peutTraverser(Route r);
+    
+    public void addTemps(){}//cette methods sera redefinie dans IntersectionFeux
+    
+    public void faireTraverser(){
+        for (Route r: routes){
+            if (!r.fileVide() && peutTraverser(r)){
+                Vehicule v = r.retirerTeteFile();
+                if (v!= null){
+                    v.passerRouteSuivante();
+                    
+                }
+            }
+        }
+    }
+    public String getCode() {
+        return code;
+    }
+    public String getnom() {
+        return nom;
+    }
+    public List<Route> getRoutes() {
+        return routes;
     }
 }
