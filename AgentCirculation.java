@@ -1,33 +1,43 @@
 
-/**
- * Write a description of class AgentCirculation here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class AgentCirculation
-{
-    // instance variables - replace the example below with your own
-    private int x;
+//author Bayou Abderrahime
 
-    /**
-     * Constructor for objects of class AgentCirculation
-     */
-    public AgentCirculation()
-    {
-        // initialise instance variables
-        x = 0;
+import java.util.List;
+
+public class AgentCirculation extends Policier {
+
+    public AgentCirculation(String nom, String matricule) {
+        super(nom, matricule);
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    public Route choisirRouteAutorisee(List<Route> routes) {
+        Route choisie = null;
+        Vehicule vChoisi = null;
+
+        for (Route r : routesEntrantes) {
+
+            if (r.fileVide() == false) {
+                Vehicule candidat = r.getTeteDeFile();
+
+                if (choisie == null) {
+                    choisie = r;
+                    vChoisi = candidat;
+                } 
+                else {
+                    if (candidat.estUrgence() && vChoisi.estUrgence() == false) {
+                        choisie = r;
+                        vChoisi = candidat;
+                    }
+                    else if (candidat.estUrgence() == vChoisi.estUrgence()) {
+
+                        if (candidat.getTempsArriveeBout() < vChoisi.getTempsArriveeBout()) {
+                            choisie = r;
+                            vChoisi = candidat;
+                        }
+                    }
+                }
+            }
+        }
+
+        return choisie;
     }
 }

@@ -1,33 +1,6 @@
-
-/**
- * Write a description of class PlacementRefuseException here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class PlacementRefuseException
-{
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class PlacementRefuseException
-     */
-    public PlacementRefuseException()
-    {
-        // initialise instance variables
-        x = 0;
-    }
-
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+//author Bayou Abderrahime
+public class PlacementRefuseException extends Exception {
+    public PlacementRefuseException(String message) {
+        super(message);
     }
 }

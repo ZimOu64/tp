@@ -1,33 +1,45 @@
 
-/**
- * Write a description of class IntersectionAgent here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class IntersectionAgent
-{
-    // instance variables - replace the example below with your own
-    private int x;
+//author Bayou Abderrahime
 
-    /**
-     * Constructor for objects of class IntersectionAgent
-     */
-    public IntersectionAgent()
-    {
-        // initialise instance variables
-        x = 0;
+public class IntersectionAgent extends Intersection {
+
+    private AgentCirculation agent;
+    private Route routeAutorisee;
+
+    public IntersectionAgent(String code, String nom, AgentCirculation agent) {
+        super(code, nom);
+        this.agent = agent;
+        routeAutorisee = null;
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    @Override
+    public void preparerTraversee() {
+        if (agent != null) {
+            routeAutorisee = agent.choisirRouteAutorisee(routesEntrantes);
+        }
+        else {
+            routeAutorisee = null;
+        }
+    }
+
+    @Override
+    public boolean peutTraverser(Route r) {
+        if (r != null && r == routeAutorisee) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void reinitialiser() {
+        routeAutorisee = null;
+    }
+
+    public AgentCirculation getAgent() {
+        return agent;
+    }
+
+    public void setAgent(AgentCirculation agent) {
+        this.agent = agent;
     }
 }
